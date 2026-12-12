@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自定义组件外观 · 未闻花名界面库 免费版</title>
+<link rel="icon" type="image/svg+xml" href="humuiLogo.svg"><link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script></head>
+<body data-page="custom">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="top">
+<a class="brand" href="../index.html"><img src="humuiLogo.svg" width="30" height="30" alt="">未闻花名<span>界面库</span></a>
+<nav class="tabs" aria-label="主导航"><a href="index.html" aria-current="page">指南</a><a href="components.html">组件</a><a href="api.html">API 参考</a></nav>
+<div class="search"><label><input id="search" type="search" autocomplete="off" placeholder="搜索文档" aria-label="搜索整个手册" aria-controls="results" aria-keyshortcuts="Control+k Meta+k"><kbd>Ctrl K</kbd></label>
+<div id="panel" hidden><div id="matches" role="status"></div><ul id="results"></ul></div></div>
+<button id="theme" aria-label="切换深浅主题" title="切换深浅主题"></button>
+</div></header>
+<div class="mobile"><button aria-expanded="false" aria-controls="rail">☰　目录</button><button aria-expanded="false" aria-controls="outline">本页内容　⌄</button></div>
+<div id="shade" hidden></div>
+<div class="shell">
+<nav id="rail" aria-label="手册目录"><div class="identity">免费版 <small>v1.19.0</small></div>
+<div class="mobile-tabs"><a href="index.html" aria-current="page">指南</a><a href="components.html">组件</a><a href="api.html">API 参考</a></div><div><strong>开始使用</strong><a href="index.html">快速开始</a><a href="guides.html">安装与部署</a><a href="example.html">最小示例</a></div><div><strong>基础指南</strong><a href="custom.html" aria-current="page">自定义组件外观</a><a href="design.html">界面设计</a><a href="plugins.html">组件插件</a></div><div><strong>开发专题</strong><a href="guide-webview2.html">WebView2 SDK</a><a href="guide-text-measure.html">测量单行和多行 UTF-8 文本</a><a href="guide-window-placement.html">窗口位置与模态焦点</a><a href="guide-shell.html">托盘菜单与 Windows 本地通知</a></div><div><strong>查阅</strong><a href="components.html">组件总览</a><a href="api.html">API 参考</a><a href="faq.html">常见问题</a></div></nav>
+<div class="reading"><div class="crumb"><span>基础指南</span><button id="share">复制本页链接</button></div>
+<main id="content" tabindex="-1"><h1>自定义组件外观</h1><p>继续修改保存按钮。先调整一个实例，再决定是否需要修改整页的主题。</p><h2 id="variants">选择变体和尺寸</h2><div class="snippet"><div class="bar"><span>XML</span><button data-copy="compact">复制代码</button></div><pre tabindex="0"><code id="compact">&lt;Button id=&quot;sample-0&quot; minWidth=&quot;0&quot; text=&quot;保存草稿&quot; variant=&quot;outline&quot; size=&quot;sm&quot; /&gt;</code></pre></div><p>用这行替换原按钮。<code>outline</code> 保留描边，<code>sm</code> 缩小按钮。原来的 ID 和事件接线仍然有效。</p><h2 id="runtime">在 C++ 中更新属性</h2><p>包含 <code>&lt;wwhm/wwhm.hpp&gt;</code>。把已创建的按钮句柄传给这个函数，检查返回的状态码。</p><div class="snippet"><div class="bar"><span>C++</span><button data-copy="update">复制代码</button></div><pre tabindex="0"><code id="update">WwhmStatus compact(WwhmElement button) {
+    wwhm::ElementView view(button);
+    return view.SetAttribute(&quot;size&quot;, &quot;sm&quot;);
+}</code></pre></div><p><a class="" href="api-wwhm.hpp.html">查看 C++ 包装接口</a>　<a class="" href="api-document.h.html">查阅 C 接口</a></p><h2 id="surface">自定义表面和颜色</h2><p>需要给一组控件加背景时，把它们放进同一个容器。用主题令牌控制填充和圆角。</p><div class="snippet"><div class="bar"><span>XML</span><button data-copy="card">复制代码</button></div><pre tabindex="0"><code id="card">&lt;View padding=&quot;16&quot; fill=&quot;var(--hui-card-surface)&quot;
+      radius=&quot;var(--hui-radius-card)&quot;&gt;
+  &lt;Button text=&quot;保存草稿&quot; variant=&quot;outline&quot; /&gt;
+&lt;/View&gt;</code></pre></div><p>在<a class="" href="design.html#窗口基底与弹层">界面设计</a>中核对明暗主题和材质。需要增加操作区时，先查组件的公开部件和槽。需要注册新类型时，查看<a class="" href="plugins.html">组件插件</a>。</p></main>
+<footer><a href="example.html"><small>上一篇</small>最小示例</a><a href="design.html"><small>下一篇</small>设计语言</a></footer><small class="metadata">Windows x64　·　SDK 1.19.0　·　ABI 1.44</small></div>
+<aside id="outline"><strong>本页内容</strong><a class="" href="#variants">选择变体和尺寸</a><a class="" href="#runtime">在 C++ 中更新属性</a><a class="" href="#surface">自定义表面和颜色</a></aside></div>
+<div class="status" role="status"></div>
+</body></html>

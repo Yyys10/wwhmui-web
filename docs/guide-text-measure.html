@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测量单行和多行 UTF-8 文本 · 未闻花名界面库 免费版</title>
+<link rel="icon" type="image/svg+xml" href="humuiLogo.svg"><link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script></head>
+<body data-page="guide-text-measure">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="top">
+<a class="brand" href="../index.html"><img src="humuiLogo.svg" width="30" height="30" alt="">未闻花名<span>界面库</span></a>
+<nav class="tabs" aria-label="主导航"><a href="index.html" aria-current="page">指南</a><a href="components.html">组件</a><a href="api.html">API 参考</a></nav>
+<div class="search"><label><input id="search" type="search" autocomplete="off" placeholder="搜索文档" aria-label="搜索整个手册" aria-controls="results" aria-keyshortcuts="Control+k Meta+k"><kbd>Ctrl K</kbd></label>
+<div id="panel" hidden><div id="matches" role="status"></div><ul id="results"></ul></div></div>
+<button id="theme" aria-label="切换深浅主题" title="切换深浅主题"></button>
+</div></header>
+<div class="mobile"><button aria-expanded="false" aria-controls="rail">☰　目录</button><button aria-expanded="false" aria-controls="outline">本页内容　⌄</button></div>
+<div id="shade" hidden></div>
+<div class="shell">
+<nav id="rail" aria-label="手册目录"><div class="identity">免费版 <small>v1.19.0</small></div>
+<div class="mobile-tabs"><a href="index.html" aria-current="page">指南</a><a href="components.html">组件</a><a href="api.html">API 参考</a></div><div><strong>开始使用</strong><a href="index.html">快速开始</a><a href="guides.html">安装与部署</a><a href="example.html">最小示例</a></div><div><strong>基础指南</strong><a href="custom.html">自定义组件外观</a><a href="design.html">界面设计</a><a href="plugins.html">组件插件</a></div><div><strong>开发专题</strong><a href="guide-webview2.html">WebView2 SDK</a><a href="guide-text-measure.html" aria-current="page">测量单行和多行 UTF-8 文本</a><a href="guide-window-placement.html">窗口位置与模态焦点</a><a href="guide-shell.html">托盘菜单与 Windows 本地通知</a></div><div><strong>查阅</strong><a href="components.html">组件总览</a><a href="api.html">API 参考</a><a href="faq.html">常见问题</a></div></nav>
+<div class="reading"><div class="crumb"><span>开发专题</span><button id="share">复制本页链接</button></div>
+<main id="content" tabindex="-1"><h1>测量单行和多行 UTF-8 文本</h1><p>在窗口显示前即可计算标题需要多宽、正文会折成几行，以及要为文字预留多少物理像素。各档 Windows x64 SDK 都通过 <code>wwhm::wwhm</code> 提供这两个 C 函数。包含 <code>&lt;wwhm/text-measure.h&gt;</code>，在初始化运行时的 UI 线程上传入已创建的 <code>WwhmWindow</code>。测量本身无需创建 Text、编辑器或 Canvas。</p><h2 id="section-1">调用</h2><div class="snippet"><div class="bar"><span>示例</span><button data-copy="example-1">复制代码</button></div><pre tabindex="0"><code id="example-1">WwhmStatus WWHM_CALL wwhm_text_measure_single_line(
+    WwhmWindow window, WwhmUtf8 text, const WwhmTextMeasureFont *font,
+    WwhmTextMeasureResult *result);
+WwhmStatus WWHM_CALL wwhm_text_measure_multiline(
+    WwhmWindow window, WwhmUtf8 text, const WwhmTextMeasureFont *font,
+    float width_dip, uint32_t wrap, WwhmTextMeasureResult *result);</code></pre></div><p>例如要按 160 DIP 折行，给已有窗口 <code>window</code> 预留完整文字高度，可使用以下 C 代码。<code>height_px</code> 已向上取整，可直接用于分配目标区域。</p><div class="snippet"><div class="bar"><span>示例</span><button data-copy="example-2">复制代码</button></div><pre tabindex="0"><code id="example-2">const char paragraph[] = &quot;项目进度 😀\n等待审阅  &quot;;
+WwhmUtf8 text = {paragraph, sizeof(paragraph) - 1};
+WwhmTextMeasureFont font = {0};
+WwhmTextMeasureResult measured = {0};
+font.struct_size = sizeof(font);
+font.size_dip = 16;
+measured.struct_size = sizeof(measured);
+WwhmStatus status = wwhm_text_measure_multiline(
+    window, text, &amp;font, 160.0f, WWHM_TEXT_WRAP_WORD, &amp;measured);
+if (status == WWHM_STATUS_OK) {
+    printf(&quot;%u lines, %u pixels high\n&quot;, measured.line_count, measured.height_px);
+}</code></pre></div><p><code>window</code>、<code>text</code>、<code>font</code> 都是输入。文本按 <code>WwhmUtf8.length</code> 的字节数读取，可含内嵌 NUL，空串可传 <code>{NULL, 0}</code>。<code>font</code> 可传 <code>NULL</code> 选用默认字体。传入非空描述符时将其清零并设置 <code>struct_size</code>。函数仅在本次同步调用期间借用输入，结果为调用方持有的数值。</p><table><thead><tr><th>字体字段</th><th>用法</th></tr></thead><tbody><tr><td><code>size_dip</code></td><td>0 使用 14 DIP，显式值为 0.1 至 1024 DIP，可带小数。</td></tr><tr><td><code>weight</code></td><td>0 使用正常字重 400，显式值为 1 至 999。</td></tr><tr><td><code>family</code></td><td>UTF-8 字体家族列表，遵循 View 的 <code>fontFamily</code> 语法。例如 <code>Consolas, &#x27;Segoe UI&#x27;</code>。取第一个已安装的家族，空列表或全部找不到时使用 Segoe UI。家族名中禁止 NUL。</td></tr><tr><td><code>font</code></td><td>可选的 <code>WWHM_TYPE_FONT</code> 资源，例如 <code>wwhm_font_load</code> 的结果。有效资源优先于家族列表，其字体集合与真实绘制一致。调用方负责资源生命周期。</td></tr><tr><td><code>line_height_dip</code></td><td>0 使用自然行高，显式值须大于 0 且不超过 1,000,000 DIP，沿用 View 的统一行高和基线规则。</td></tr></tbody></table><p>单行函数拒绝硬换行，包括 CR、LF、VT、FF、NEL、U+2028 和 U+2029。多行函数的 <code>width_dip</code> 是排版宽度，须为 0.001 至 10,000,000 的有限数。<code>WWHM_TEXT_WRAP_NONE</code> 保留显式分行，允许长行超宽。<code>WWHM_TEXT_WRAP_WORD</code> 遵循 Text 的 DirectWrite 自动折行策略，必要时拆分长词，窄到无法容纳一个字形簇时仍允许它超宽。CRLF 记一次分行，末尾换行会产生空的最后一行。空文本的宽度为零，保留一个字体行高。</p><h2 id="section-2">读取结果</h2><p><code>result</code> 是必填输出，传入前将 <code>struct_size</code> 设为结构大小。返回 <code>WWHM_STATUS_OK</code> 后读取下列字段。失败时调用方原有结果保持原值。</p><table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td><code>width_dip</code>、<code>height_dip</code></td><td>排版后实际文本的最大行宽及所有行的总高度，单位 DIP。宽度排除行尾空白。</td></tr><tr><td><code>width_including_trailing_whitespace_dip</code></td><td>计入行尾空白后的最大行宽，适合保留用户输入的尾空格。</td></tr><tr><td><code>line_count</code></td><td>DirectWrite 布局的总行数，包含硬换行和自动折行。</td></tr><tr><td><code>dpi</code></td><td>调用当时通过 <code>GetDpiForWindow</code> 取得的该窗口 DPI。</td></tr><tr><td><code>width_px</code>、<code>height_px</code>、<code>width_including_trailing_whitespace_px</code></td><td>分别为上述三个 DIP 尺寸乘以 <code>dpi / 96</code> 再向上取整所得的物理像素数。</td></tr></tbody></table><p>尺寸描述文本布局。若用于按钮、带边框的 Text 或编辑器，请另计该控件的内边距、边框和光标预留。中文、组合字符和 Emoji 由正式 Text 使用的 DirectWrite 排版及字形回退处理，结果受系统已装字体和字体版本影响。在窗口 DPI、字体或换行宽度变化后用新参数重测。</p><h2 id="section-3">返回错误</h2><table><thead><tr><th>状态</th><th>触发条件</th></tr></thead><tbody><tr><td><code>WWHM_STATUS_INVALID_ARGUMENT</code></td><td>空结果指针，非法 UTF-8、单行硬换行、非法字号、字重、行高、家族名、宽度或换行枚举。</td></tr><tr><td><code>WWHM_STATUS_ABI_MISMATCH</code></td><td>输入的非空字体描述符或结果结构短于已知结构。更大的结构可传入，仅写已知结果前缀。</td></tr><tr><td><code>WWHM_STATUS_STALE_HANDLE</code>、<code>WWHM_STATUS_TYPE_MISMATCH</code></td><td>窗口或字体句柄过期，或传入了其他种类的对象。</td></tr><tr><td><code>WWHM_STATUS_LIMIT</code></td><td>UTF-8 文本或家族列表超过 <code>INT32_MAX</code> 字节，或物理像素尺寸超过 <code>UINT32_MAX</code>。</td></tr><tr><td><code>WWHM_STATUS_WRONG_THREAD</code>、<code>WWHM_STATUS_NOT_INITIALIZED</code>、<code>WWHM_STATUS_RUNTIME_CLOSED</code>、<code>WWHM_STATUS_REENTRANT</code></td><td>当前线程、运行时状态或回调阶段不允许该次读取。</td></tr><tr><td><code>WWHM_STATUS_OUT_OF_MEMORY</code>、<code>WWHM_STATUS_DEVICE_UNAVAILABLE</code></td><td>分配或底层图形、排版调用失败。可通过 <code>wwhm_diagnostic_copy</code> 读取当前线程的诊断。</td></tr></tbody></table></main>
+<footer><a href="guide-webview2.html"><small>上一篇</small>WebView2 SDK</a><a href="guide-window-placement.html"><small>下一篇</small>窗口位置与模态焦点</a></footer><small class="metadata">Windows x64　·　SDK 1.19.0　·　ABI 1.44</small></div>
+<aside id="outline"><strong>本页内容</strong><a class="" href="#section-1">调用</a><a class="" href="#section-2">读取结果</a><a class="" href="#section-3">返回错误</a></aside></div>
+<div class="status" role="status"></div>
+</body></html>

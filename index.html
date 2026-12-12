@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用 C 或 C++ 开发 Windows 原生桌面应用。查阅未闻花名界面库免费版的开发指南、组件示例与 API 参考。">
+  <title>未闻花名界面库 · HumUI</title>
+  <link rel="icon" type="image/svg+xml" href="docs/humuiLogo.svg">
+  <link rel="stylesheet" href="docs/site.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="docs/site.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#content">跳到正文</a>
+  <header>
+    <div class="top">
+      <a class="brand" href="index.html" aria-current="page"><img src="docs/humuiLogo.svg" width="30" height="30" alt="">未闻花名<span>界面库</span></a>
+      <nav class="tabs" aria-label="主导航">
+        <a href="docs/index.html">指南</a>
+        <a href="docs/components.html">组件</a>
+        <a href="docs/api.html">API 参考</a>
+      </nav>
+      <div class="search">
+        <label><input id="search" type="search" autocomplete="off" placeholder="搜索文档" aria-label="搜索整个手册" aria-controls="results" aria-keyshortcuts="Control+k Meta+k"><kbd>Ctrl K</kbd></label>
+        <div id="panel" hidden><div id="matches" role="status"></div><ul id="results"></ul></div>
+      </div>
+      <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"></button>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="platform">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+          Windows 10 / 11 · x64
+        </div>
+        <h1 id="hero-title">未闻花名界面库</h1>
+        <p class="lead">用 C 或 C++ 开发 Windows 原生桌面应用。<br>用 XML 布局，写代码处理数据和事件。</p>
+        <div class="buttons">
+          <a class="primary" href="docs/index.html">快速开始 <span aria-hidden="true">→</span></a>
+          <a href="docs/components.html">浏览组件</a>
+        </div>
+        <a class="join" href="#community">加入 QQ 交流群</a>
+      </div>
+      <figure class="showcase">
+        <a href="docs/component-Rating.html#properties">
+          <img class="light" src="assets/gallery-light.webp" width="1180" height="730" alt="在原生组件展厅中查看评分属性">
+          <img class="dark" src="assets/gallery-dark.webp" width="1180" height="730" alt="在原生组件展厅中查看评分属性">
+        </a>
+        <figcaption>原生组件展厅　·　评分 Rating</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="topics-title">
+      <h2 id="topics-title">开发指南</h2>
+      <div class="grid">
+        <a class="card" href="docs/design.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg>
+          <strong>设计应用界面</strong>
+          <span>为导航、表单和数据表选择组件，处理加载、空结果和重试状态。</span>
+        </a>
+        <a class="card" href="docs/example.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>
+          <strong>响应按钮点击</strong>
+          <span>订阅按钮激活事件，让鼠标和键盘触发同一保存操作。</span>
+        </a>
+        <a class="card" href="docs/guide-webview2.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+          <strong>嵌入网页</strong>
+          <span>用 WebView2 在原生窗口中显示网页，在网页与宿主之间传递消息。</span>
+        </a>
+      </div>
+    </section>
+    <section aria-labelledby="project-title">
+      <h2 id="project-title">创建第一个窗口</h2>
+      <div class="project">
+        <div class="snippet">
+          <div class="bar"><span>CMakeLists.txt</span><button data-copy="cmake">复制代码</button></div>
+          <pre tabindex="0"><code id="cmake">cmake_minimum_required(VERSION 3.23)
+project(first_window LANGUAGES C)
+find_package(wwhm CONFIG REQUIRED)
+add_executable(first-window main.c)
+target_compile_features(first-window PRIVATE c_std_11)
+target_compile_options(first-window PRIVATE /utf-8)
+target_link_libraries(first-window PRIVATE wwhm::wwhm)
+wwhm_enable_per_monitor_v2(first-window)</code></pre>
+        </div>
+        <div class="steps">
+          <ol>
+            <li>用 CMake 将应用链接到 <code>wwhm::wwhm</code>。</li>
+            <li>在 <code>main.c</code> 中调用 <code>wwhm_initialize</code> 初始化运行时，再用 <code>wwhm_window_create2</code> 创建窗口。</li>
+            <li>调用 <code>wwhm_window_command</code> 显示窗口，然后在同一线程调用 <code>wwhm_run</code> 处理消息。</li>
+            <li>消息循环结束后，调用 <code>wwhm_shutdown</code> 释放资源。</li>
+          </ol>
+          <div class="related">
+            <a href="docs/index.html">快速开始</a>
+            <a href="docs/api-window.h.html">窗口 API</a>
+            <a href="docs/plugins.html">扩展组件</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details>
+        <summary>需要准备什么开发环境？</summary>
+        <p>使用 Windows 10 或 11 x64、Visual Studio 2022 和 CMake 3.23 或更高版本。在 Visual Studio 安装程序中勾选「使用 C++ 的桌面开发」和 Windows SDK。</p>
+      </details>
+      <details>
+        <summary>免费版支持哪些功能？</summary>
+        <p>免费版提供原生窗口、布局、表单、数据视图、组件动效和插件接口。使用网页控件时，目标电脑还需安装 Microsoft Edge WebView2 Runtime。</p>
+      </details>
+      <details>
+        <summary>怎样查找组件属性和事件？</summary>
+        <p>在顶部搜索框输入组件名或属性名，例如 <code>Input.readOnly</code>。也可以在<a href="docs/components.html">组件总览</a>中按功能查找，再打开组件页面查看用法、默认值和事件。</p>
+      </details>
+    </section>
+    <section id="community" aria-labelledby="community-title">
+      <div>
+        <h2 id="community-title">未闻花名界面库交流群</h2>
+        <p>加入 QQ 群获取免费版，交流开发经验或反馈问题。</p>
+        <div class="buttons">
+          <a class="primary" href="https://qm.qq.com/q/iOkJe29olO" target="_blank" rel="noopener">加入 QQ 群 <span aria-hidden="true">↗</span></a>
+          <strong id="group-number">1125879829</strong>
+          <button data-copy="group-number">复制群号</button>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/qrcode_light.png" width="144" height="144" alt="QQ 群 1125879829 入群二维码" loading="lazy">
+        <figcaption>使用 QQ 扫码加入</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer>
+    <a href="docs/index.html"><small>开始使用</small>开发指南</a>
+    <a href="docs/api.html"><small>查阅接口</small>API 参考</a>
+  </footer>
+  <div class="status" role="status"></div>
+</body>
+</html>

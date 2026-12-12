@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 160" fill="none">
+  <style>
+    :root {
+      --paper:#ffffff; --edge:#9c9c9c; --rule:#bdbdbd; --line:#dedede;
+      --rear:#737373; --sand:#fafafa; --clay:#d0d0d0;
+      --shine:#535353; --shade:#171717; --ink:#ffffff;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#252525; --edge:#727272; --rule:#595959; --line:#484848;
+        --rear:#777777; --sand:#343434; --clay:#3f3f3f;
+        --shine:#ffffff; --shade:#bdbdbd; --ink:#131313;
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="panel" x2=".8" y2="1">
+      <stop stop-color="var(--sand)"/><stop offset="1" stop-color="var(--clay)"/>
+    </linearGradient>
+    <linearGradient id="tile" x2=".3" y2="1">
+      <stop stop-color="var(--shine)"/><stop offset="1" stop-color="var(--shade)"/>
+    </linearGradient>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle r="1" cx="5" cy="5" fill="var(--edge)" opacity=".5"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="240" height="148" fill="url(#dots)"/>
+  <g transform="translate(33 38) skewY(-9)">
+    <rect x="18" y="9" width="145" height="96" rx="9" fill="var(--rear)" stroke="var(--shade)"/>
+    <rect x="10" y="5" width="145" height="96" rx="9" fill="url(#panel)" stroke="var(--edge)"/>
+    <rect width="145" height="96" rx="9" fill="var(--paper)" stroke="var(--edge)"/>
+    <path d="M0 22h145" stroke="var(--rule)"/>
+    <g fill="var(--edge)">
+      <circle cx="12" cy="12" r="3"/><circle cx="23" cy="12" r="3"/><circle cx="34" cy="12" r="3"/>
+    </g>
+    <path d="M15 39h47m-47 12h72m-72 12h54m-54 12h32" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+    <rect x="97" y="44" width="73" height="56" rx="9" fill="url(#tile)" stroke="var(--shade)"/>
+    <path d="m120 65-8 7 8 7m27-14 8 7-8 7m-10-19-7 24" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path d="m180 103 10 35 6-10 11 12 6-6-12-11 11-4z" fill="#ffffff" stroke="#141414" stroke-width="2.3" stroke-linejoin="round"/>
+</svg>

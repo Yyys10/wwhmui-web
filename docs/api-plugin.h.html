@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>plugin.h · 未闻花名界面库 免费版</title>
+<link rel="icon" type="image/svg+xml" href="humuiLogo.svg"><link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script></head>
+<body data-page="api-plugin.h">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="top">
+<a class="brand" href="../index.html"><img src="humuiLogo.svg" width="30" height="30" alt="">未闻花名<span>界面库</span></a>
+<nav class="tabs" aria-label="主导航"><a href="index.html">指南</a><a href="components.html">组件</a><a href="api.html" aria-current="page">API 参考</a></nav>
+<div class="search"><label><input id="search" type="search" autocomplete="off" placeholder="搜索文档" aria-label="搜索整个手册" aria-controls="results" aria-keyshortcuts="Control+k Meta+k"><kbd>Ctrl K</kbd></label>
+<div id="panel" hidden><div id="matches" role="status"></div><ul id="results"></ul></div></div>
+<button id="theme" aria-label="切换深浅主题" title="切换深浅主题"></button>
+</div></header>
+<div class="mobile"><button aria-expanded="false" aria-controls="rail">☰　目录</button><button aria-expanded="false" aria-controls="outline">本页内容　⌄</button></div>
+<div id="shade" hidden></div>
+<div class="shell">
+<nav id="rail" aria-label="手册目录"><div class="identity">免费版 <small>v1.19.0</small></div>
+<div class="mobile-tabs"><a href="index.html">指南</a><a href="components.html">组件</a><a href="api.html" aria-current="page">API 参考</a></div><div><strong>API 参考</strong><a href="api.html">全部头文件</a></div><details open><summary>C</summary><a href="api-animation.h.html">animation.h</a><a href="api-appearance.h.html">appearance.h</a><a href="api-assets.h.html">assets.h</a><a href="api-backdrop.h.html">backdrop.h</a><a href="api-chart.h.html">chart.h</a><a href="api-component.h.html">component.h</a><a href="api-content.h.html">content.h</a><a href="api-conversation.h.html">conversation.h</a><a href="api-data-item.h.html">data-item.h</a><a href="api-data-outline.h.html">data-outline.h</a><a href="api-data.h.html">data.h</a><a href="api-dispatch.h.html">dispatch.h</a><a href="api-document.h.html">document.h</a><a href="api-feedback.h.html">feedback.h</a><a href="api-forms.h.html">forms.h</a><a href="api-hex-view.h.html">hex-view.h</a><a href="api-loading.h.html">loading.h</a><a href="api-message-composer.h.html">message-composer.h</a><a href="api-message.h.html">message.h</a><a href="api-motion-content.h.html">motion-content.h</a><a href="api-motion-effects.h.html">motion-effects.h</a><a href="api-motion-media.h.html">motion-media.h</a><a href="api-navigation.h.html">navigation.h</a><a href="api-overlay.h.html">overlay.h</a><a href="api-plugin.h.html" aria-current="page">plugin.h</a><a href="api-shell.h.html">shell.h</a><a href="api-split-pane.h.html">split-pane.h</a><a href="api-text-measure.h.html">text-measure.h</a><a href="api-ui.h.html">ui.h</a><a href="api-view.h.html">view.h</a><a href="api-webview2.h.html">webview2.h</a><a href="api-wic.h.html">wic.h</a><a href="api-window-config.h.html">window-config.h</a><a href="api-window-placement.h.html">window-placement.h</a><a href="api-window-titlebar.h.html">window-titlebar.h</a><a href="api-window.h.html">window.h</a><a href="api-wwhm.h.html">wwhm.h</a></details><details><summary>C++</summary><a href="api-animation.hpp.html">animation.hpp</a><a href="api-appearance.hpp.html">appearance.hpp</a><a href="api-backdrop.hpp.html">backdrop.hpp</a><a href="api-data.hpp.html">data.hpp</a><a href="api-feedback.hpp.html">feedback.hpp</a><a href="api-forms.hpp.html">forms.hpp</a><a href="api-loading.hpp.html">loading.hpp</a><a href="api-navigation.hpp.html">navigation.hpp</a><a href="api-overlay.hpp.html">overlay.hpp</a><a href="api-popup.hpp.html">popup.hpp</a><a href="api-window-titlebar.hpp.html">window-titlebar.hpp</a><a href="api-window.hpp.html">window.hpp</a><a href="api-wwhm.hpp.html">wwhm.hpp</a></details></nav>
+<div class="reading"><div class="crumb"><span>C</span><button id="share">复制本页链接</button></div>
+<main id="content" tabindex="-1"><h1>plugin.h</h1><article id="item-0"><small>函数</small><h3>wwhm_initialize_with_plugin</h3><p>使用指定插件或手动模式初始化运行时</p><p class="muted">普通 initialize 请求 ABI 1.43 时会探测 EXE 旁的 plugins/plugin.dll。通过本入口传 UTF-8 绝对路径可改用指定的启动插件，传空路径则进入手动模式。初始化后可继续用 plugin_load 加载额外插件，再读取布局。</p><div class="snippet"><div class="bar"><span>C</span><button data-copy="d0">复制代码</button></div><pre tabindex="0"><code id="d0">WWHM_API WwhmStatus WWHM_CALL wwhm_initialize_with_plugin(const WwhmInitOptions* options,
+    WwhmUtf8 absolute_path, WwhmRuntime* out_runtime);</code></pre></div><div class="table" tabindex="0"><table><thead><tr><th scope="col">形参</th><th scope="col">方向</th><th scope="col">单位与取值</th></tr></thead><tbody><tr><td>const WwhmInitOptions* options</td><td>输入</td><td>WwhmInitOptions 声明所定义的结构、标识或回调；各字段分别取值</td></tr><tr><td>WwhmUtf8 absolute_path</td><td>输入</td><td>UTF-8 字节切片</td></tr><tr><td>WwhmRuntime* out_runtime</td><td>输出</td><td>句柄</td></tr></tbody></table></div><dl><dt>调用线程</dt><dd>在运行时所属 UI 线程调用。</dd><dt>返回值</dt><dd>检查 WwhmStatus；0 为 OK。排队、取消与失败的状态按对应接口处理。</dd><dt>错误</dt><dd>所调用的状态检查或辅助操作还涉及 WWHM_STATUS_ABI_MISMATCH、WWHM_STATUS_ALREADY_INITIALIZED、WWHM_STATUS_INVALID_ARGUMENT、WWHM_STATUS_LIMIT。</dd><dt>所有权</dt><dd>调用方保有传入的句柄及输出存储。</dd><dt>有效期</dt><dd>成功后在创建线程维护消息循环，运行时及已加载 DLL 存活至成功 shutdown。初始化失败可重试。</dd></dl><details><summary>查看调用示例</summary><div class="snippet"><div class="bar"><span>C</span><button data-copy="sample-0">复制代码</button></div><pre tabindex="0"><code id="sample-0">    }
+
+    CHECK(wwhm_initialize_with_plugin(&amp;init, (WwhmUtf8){0}, &amp;runtime), WWHM_STATUS_OK);
+    CHECK(wwhm_window_options_init(&amp;options), WWHM_STATUS_OK);
+    options.title = UTF8_LITERAL(&quot;Component plugin&quot;);</code></pre></div></details></article><article id="item-1"><small>函数</small><h3>wwhm_plugin_load</h3><p>从绝对路径加载组件 DLL 并将其类型注册到当前运行时</p><p class="muted">先在 UI 线程初始化运行时，传入受信任插件的 UTF-8 绝对路径。插件入口通过宿主函数表注册类型和行为。加载成功后，在同一运行时用 xml_load 或 xml_load_uri 读取含自定义组件的布局。</p><div class="snippet"><div class="bar"><span>C</span><button data-copy="d1">复制代码</button></div><pre tabindex="0"><code id="d1">WWHM_API WwhmStatus WWHM_CALL wwhm_plugin_load(WwhmRuntime runtime, WwhmUtf8 absolute_path);</code></pre></div><div class="table" tabindex="0"><table><thead><tr><th scope="col">形参</th><th scope="col">方向</th><th scope="col">单位与取值</th></tr></thead><tbody><tr><td>WwhmRuntime runtime</td><td>输入</td><td>句柄</td></tr><tr><td>WwhmUtf8 absolute_path</td><td>输入</td><td>UTF-8 字节切片</td></tr></tbody></table></div><dl><dt>调用线程</dt><dd>在运行时所属 UI 线程调用。</dd><dt>返回值</dt><dd>检查 WwhmStatus；0 为 OK。排队、取消与失败的状态按对应接口处理。</dd><dt>错误</dt><dd>入口直接检查 WWHM_STATUS_ABI_MISMATCH、WWHM_STATUS_DUPLICATE、WWHM_STATUS_INVALID_ARGUMENT、WWHM_STATUS_NOT_FOUND、WWHM_STATUS_REENTRANT。所调用的状态检查或辅助操作还涉及 WWHM_STATUS_STALE_HANDLE。</dd><dt>所有权</dt><dd>调用方保有传入的句柄及输出存储。</dd><dt>有效期</dt><dd>成功加载的模块由运行时持有。关闭窗口、释放文档和其他对象后成功关闭 runtime 才卸载 DLL。</dd></dl><details><summary>查看调用示例</summary><div class="snippet"><div class="bar"><span>C</span><button data-copy="sample-1">复制代码</button></div><pre tabindex="0"><code id="sample-1">        -1, path, sizeof(path), NULL, NULL);
+    if (size &lt;= 0) return WWHM_STATUS_INVALID_ARGUMENT;
+    return wwhm_plugin_load(runtime, (WwhmUtf8){path, (uint64_t)(size - 1)});
+}</code></pre></div></details></article><article id="item-2"><small>结构</small><h3>HumuiPluginHostV1</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d2">复制代码</button></div><pre tabindex="0"><code id="d2">typedef struct HumuiPluginHostV1 {
+    uint32_t size, version;
+    WwhmRuntime runtime;
+    WwhmStatus (WWHM_CALL *find)(WwhmRuntime,WwhmUtf8,WwhmType*);
+    WwhmStatus (WWHM_CALL *component)(WwhmRuntime,const WwhmComponentDesc*,WwhmType*);
+    WwhmStatus (WWHM_CALL *get)(WwhmObject,uint32_t,WwhmValue*,char*,uint64_t,uint64_t*);
+    WwhmStatus (WWHM_CALL *set)(WwhmObject,uint32_t,const WwhmValue*);
+} HumuiPluginHostV1;</code></pre></div></article><article id="item-3"><small>结构</small><h3>WwhmPluginHostV1</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d3">复制代码</button></div><pre tabindex="0"><code id="d3">typedef struct WwhmPluginHostV1 {
+    uint32_t struct_size, abi_version;
+    WwhmRuntime runtime;
+    WwhmStatus (WWHM_CALL *type_find)(WwhmRuntime,WwhmUtf8,WwhmType*);
+    WwhmStatus (WWHM_CALL *component_register)(WwhmRuntime,const WwhmComponentDesc*,WwhmPluginMount,WwhmType*);
+    WwhmStatus (WWHM_CALL *get)(WwhmObject,uint32_t,WwhmValue*,char*,uint64_t,uint64_t*);
+    WwhmStatus (WWHM_CALL *set)(WwhmObject,uint32_t,const WwhmValue*);
+    WwhmStatus (WWHM_CALL *on)(WwhmObject,const WwhmListenOptions*,WwhmSubscription*);
+    WwhmStatus (WWHM_CALL *off)(WwhmSubscription);
+    WwhmStatus (WWHM_CALL *event_info)(const WwhmEvent*,WwhmEventInfo*);
+    WwhmStatus (WWHM_CALL *event_payload_copy)(const WwhmEvent*,uint32_t,uint32_t,void*,uint32_t);
+    WwhmStatus (WWHM_CALL *element_create)(WwhmObject,WwhmType,WwhmElement*);
+    WwhmStatus (WWHM_CALL *object_destroy)(WwhmObject);
+    WwhmStatus (WWHM_CALL *part_set)(WwhmElement,WwhmUtf8,WwhmElement);
+    WwhmStatus (WWHM_CALL *part_get)(WwhmElement,WwhmUtf8,WwhmElement*);
+    WwhmStatus (WWHM_CALL *canvas_fill)(WwhmCanvas,WwhmRect,float,WwhmColor);
+    WwhmStatus (WWHM_CALL *canvas_text)(WwhmCanvas,WwhmUtf8,WwhmResource,float,WwhmRect,WwhmColor);
+    WwhmStatus (WWHM_CALL *canvas_path)(WwhmCanvas,const WwhmPathCommand*,uint32_t,WwhmColor,float);
+    /* Added in SDK ABI 1.43. Check struct_size before using this tail. */
+    WwhmStatus (WWHM_CALL *set_attribute)(WwhmObject,WwhmUtf8,WwhmUtf8,const WwhmXmlOptions*);
+    /* Added in SDK ABI 1.44. Test struct_size before calling. */
+    WwhmStatus (WWHM_CALL *view_invalidate_paint)(WwhmElement);
+    WwhmStatus (WWHM_CALL *view_invalidate_rect)(WwhmElement, WwhmRectD);
+} WwhmPluginHostV1;</code></pre></div></article><article id="item-4"><small>回调</small><h3>HumuiRegisterV1</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d4">复制代码</button></div><pre tabindex="0"><code id="d4">typedef WwhmStatus (WWHM_CALL *HumuiRegisterV1)(const HumuiPluginHostV1*,WwhmType*);</code></pre></div></article><article id="item-5"><small>回调</small><h3>WwhmPluginMount</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d5">复制代码</button></div><pre tabindex="0"><code id="d5">typedef WwhmStatus (WWHM_CALL *WwhmPluginMount)(WwhmObject object, void* state);</code></pre></div></article><article id="item-6"><small>回调</small><h3>WwhmPluginRegisterV1</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d6">复制代码</button></div><pre tabindex="0"><code id="d6">typedef WwhmStatus (WWHM_CALL *WwhmPluginRegisterV1)(const WwhmPluginHostV1* host);</code></pre></div></article><article id="item-7"><small>宏</small><h3>WWHM_PLUGIN_ABI_V1</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d7">复制代码</button></div><pre tabindex="0"><code id="d7">#define WWHM_PLUGIN_ABI_V1 1u</code></pre></div></article><article id="item-8"><small>宏</small><h3>WWHM_PLUGIN_ENTRY_V1</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d8">复制代码</button></div><pre tabindex="0"><code id="d8">#define WWHM_PLUGIN_ENTRY_V1 &quot;wwhm_plugin_register_v1&quot;</code></pre></div></article><article id="item-9"><small>宏</small><h3>WWHM_PLUGIN_EXPORT</h3><div class="snippet"><div class="bar"><span>C</span><button data-copy="d9">复制代码</button></div><pre tabindex="0"><code id="d9">#define WWHM_PLUGIN_EXPORT extern &quot;C&quot; __declspec(dllexport)</code></pre></div></article></main>
+<footer><a href="api-overlay.h.html"><small>上一篇</small>overlay.h</a><a href="api-shell.h.html"><small>下一篇</small>shell.h</a></footer><small class="metadata">Windows x64　·　SDK 1.19.0　·　ABI 1.44</small></div>
+<aside id="outline"><strong>本页内容</strong><a class="" href="#item-0">wwhm_initialize_with_plugin</a><a class="" href="#item-1">wwhm_plugin_load</a><a class="" href="#item-2">HumuiPluginHostV1</a><a class="" href="#item-3">WwhmPluginHostV1</a><a class="" href="#item-4">HumuiRegisterV1</a><a class="" href="#item-5">WwhmPluginMount</a><a class="" href="#item-6">WwhmPluginRegisterV1</a><a class="" href="#item-7">WWHM_PLUGIN_ABI_V1</a><a class="" href="#item-8">WWHM_PLUGIN_ENTRY_V1</a><a class="" href="#item-9">WWHM_PLUGIN_EXPORT</a></aside></div>
+<div class="status" role="status"></div>
+</body></html>
