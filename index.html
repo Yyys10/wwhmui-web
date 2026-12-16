@@ -77,19 +77,19 @@
           <div class="bar"><span>CMakeLists.txt</span><button data-copy="cmake">复制代码</button></div>
           <pre tabindex="0"><code id="cmake">cmake_minimum_required(VERSION 3.23)
 project(first_window LANGUAGES C)
-find_package(wwhm CONFIG REQUIRED)
+find_package(hui CONFIG REQUIRED)
 add_executable(first-window main.c)
-target_compile_features(first-window PRIVATE c_std_11)
+target_compile_features(first-window PRIVATE c_std_17)
 target_compile_options(first-window PRIVATE /utf-8)
-target_link_libraries(first-window PRIVATE wwhm::wwhm)
-wwhm_enable_per_monitor_v2(first-window)</code></pre>
+target_link_libraries(first-window PRIVATE hui::hui)
+hui_enable_per_monitor_v2(first-window)</code></pre>
         </div>
         <div class="steps">
           <ol>
-            <li>用 CMake 将应用链接到 <code>wwhm::wwhm</code>。</li>
-            <li>在 <code>main.c</code> 中调用 <code>wwhm_initialize</code> 初始化运行时，再用 <code>wwhm_window_create2</code> 创建窗口。</li>
-            <li>调用 <code>wwhm_window_command</code> 显示窗口，然后在同一线程调用 <code>wwhm_run</code> 处理消息。</li>
-            <li>消息循环结束后，调用 <code>wwhm_shutdown</code> 释放资源。</li>
+            <li>用 CMake 将应用链接到 <code>hui::hui</code>。</li>
+            <li>在 <code>main.c</code> 中调用 <code>Hui_Initialize</code> 初始化运行时，再用 <code>HuiWindow_CreateV2</code> 创建窗口。</li>
+            <li>调用 <code>HuiWindow_Command</code> 显示窗口，然后在同一线程调用 <code>HuiRuntime_Run</code> 处理消息。</li>
+            <li>消息循环结束后，调用 <code>Hui_Shutdown</code> 释放资源。</li>
           </ol>
           <div class="related">
             <a href="docs/index.html">快速开始</a>

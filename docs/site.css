@@ -227,6 +227,38 @@ footer small,.metadata {display:block;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){* {transition:none!important}}
 @media print{header,#outline,#rail,.mobile,button,.status,.crumb,footer {display:none}.shell {display:block}.reading {padding:0}pre {white-space:pre-wrap;max-height:none}}
 
+/* Hui ABI 2.0 Architecture Map & Symbol Reference Enhancements (4pt scale + concentric radius + tabular-nums) */
+.api-domain {margin:32px 0 48px}
+.api-domain h2 {margin-top:0;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.api-domain > .muted {margin:0 0 16px;font-size:13.5px;max-width:68ch}
+.api-map-card {display:flex;flex-direction:column;gap:8px;padding:16px 20px;border-radius:12px;transition:border-color .16s ease,transform .16s ease}
+.api-map-card:hover {border-color:var(--accent);transform:translateY(-1px)}
+.api-map-card strong {font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:14px;letter-spacing:-.01em}
+.api-map-desc {font-size:13px;line-height:1.55;color:var(--muted)}
+.api-map-meta {margin-top:auto;padding-top:8px;font-family:var(--mono,ui-monospace,Consolas,monospace);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--accent);opacity:.9}
+.sym-index {margin:24px 0 32px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface,var(--card))}
+.sym-index strong {display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:12px}
+.sym-chips {display:flex;flex-wrap:wrap;gap:8px}
+.sym-chip {display:inline-block;padding:4px 10px;border-radius:6px;font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:12px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent}
+.sym-chip:hover {border-color:var(--accent);color:var(--accent)}
+.api-card {padding:20px 24px;margin:24px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface,var(--card))}
+.api-card table {font-variant-numeric:tabular-nums}
+.api-head {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.api-head h3 {margin:0;font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:16px;word-break:break-word}
+.sym-badge {display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em}
+.sym-fn {background:rgba(16,185,129,.14);color:#047857;border:1px solid rgba(16,185,129,.35)}
+.sym-struct {background:rgba(59,130,246,.13);color:#1d4ed8;border:1px solid rgba(59,130,246,.32)}
+.sym-enum {background:rgba(168,85,247,.13);color:#6d28d9;border:1px solid rgba(168,85,247,.32)}
+.sym-cb {background:rgba(245,158,11,.14);color:#b45309;border:1px solid rgba(245,158,11,.35)}
+.sym-macro,.sym-type,.sym-cpp {background:rgba(100,116,139,.14);color:#475569;border:1px solid rgba(100,116,139,.3)}
+:root[data-theme="dark"] .sym-fn {color:#34d399}
+:root[data-theme="dark"] .sym-struct {color:#60a5fa}
+:root[data-theme="dark"] .sym-enum {color:#c084fc}
+:root[data-theme="dark"] .sym-cb {color:#fbbf24}
+:root[data-theme="dark"] .sym-macro,:root[data-theme="dark"] .sym-type,:root[data-theme="dark"] .sym-cpp {color:#cbd5e1}
+.api-purpose {font-size:14.5px;font-weight:500;margin:8px 0 4px;max-width:68ch}
+.api-flow {font-size:13.5px;line-height:1.65;margin:0 0 16px;max-width:68ch}
+
 @media (max-width: 620px) {
   .design-table, .design-table tbody, .design-table tr, .design-table td {
     display: block;
